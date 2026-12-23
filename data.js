@@ -96,6 +96,8 @@ window.PORTFOLIO_DATA = {
       tileCount: 8,
       boardTitle: "Reels & Social Creatives",
       boardSubtitle: "Static post 1080x1080",
+      // Optional: list .mp4 filenames from your videos/ folder (e.g. ["video-1.mp4", "video-2.mp4"])
+      videos: [],
       links: {
         Instagram: "https://www.instagram.com/raw.and.recorded",
         YouTube: "https://www.youtube.com/@RawandRecordedByLaaiba"
@@ -260,8 +262,9 @@ window.PORTFOLIO_DATA = {
     {
       id: "motion",
       title: "Video, podcast, short-form & motion graphics",
-      subtitle: "Reels, edits & episodes",
-      dir: "designs",
+      subtitle: "9:16 Reels, edits & motion clips (.mp4)",
+      kind: "video",
+      dir: "videos",
       stem: "video",
       count: 4,
       showMockup: false,
