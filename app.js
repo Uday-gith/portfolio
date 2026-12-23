@@ -1,6 +1,6 @@
 /**
  * ============================================================
- * UDAY PORTFOLIO INTERACTIVE ENGINE (Final Verified v3)
+ * UDAY PORTFOLIO INTERACTIVE ENGINE (Final Verified v4 with Video Support)
  * ============================================================
  */
 (function () {
@@ -341,6 +341,41 @@
     return `<div class="tiles">${items}</div>`;
   }
 
+  function videoTileItemHtml(path, label) {
+    return `
+      <div class="video-tile">
+        <span>${label}</span>
+        <code>${path}</code>
+        <video
+          src="${path}#t=0.1"
+          controls
+          playsinline
+          preload="metadata"
+          onloadedmetadata="this.parentElement.classList.add('has-video')"
+          onerror="this.remove()"
+        ></video>
+      </div>
+    `;
+  }
+
+  function videoTilesHtml(dir, stem, count) {
+    const items = Array.from({ length: count }, (_, i) => {
+      const idx = i + 1;
+      const path = `${dir}/${stem}-${idx}.mp4`;
+      return videoTileItemHtml(path, `${stem} ${idx}`);
+    }).join("");
+    return `<div class="video-tiles">${items}</div>`;
+  }
+
+  function projectVideosHtml(videoFiles) {
+    if (!Array.isArray(videoFiles) || !videoFiles.length) return "";
+    const items = videoFiles.map((file, idx) => {
+      const path = file.includes("/") ? file : `videos/${file}`;
+      return videoTileItemHtml(path, `Reel ${idx + 1}`);
+    }).join("");
+    return boardHtml("Reels & Video Edits", "9:16 Vertical Video (.mp4)", `<div class="video-tiles">${items}</div>`);
+  }
+
   function wideMockupHtml(dir) {
     const path = `images/${dir}/mockup.jpg`;
     return `
@@ -445,6 +480,7 @@
             ${p.result ? `<div><span class="meta-label">Outcome</span><span class="meta-value">${p.result}</span></div>` : ""}
           </div>
 
+          ${projectVideosHtml(p.videos)}
           ${boardHtml(boardTitle, boardSub, tilesHtml(p.id, "post", p.tileCount || 8) + wideMockupHtml(p.id))}
           ${linksHtml ? `<div class="modal-links">${linksHtml}</div>` : ""}
         </div>
@@ -456,6 +492,10 @@
 
     modal.addEventListener("click", (e) => {
       if (e.target === modal) modal.close();
+    });
+
+    modal.addEventListener("close", () => {
+      modal.querySelectorAll("video").forEach((v) => v.pause());
     });
 
     attachSpotlights(gridEl);
@@ -565,7 +605,7 @@
     const boardsEl = $("boards");
     if (boardsEl) {
       boardsEl.innerHTML = DATA.designBoards.map((b) => {
-        let content = tilesHtml(b.dir, b.stem, b.count);
+        let content = b.kind === "video" ? videoTilesHtml(b.dir, b.stem, b.count) : tilesHtml(b.dir, b.stem, b.count);
         if (b.showMockup) content += wideMockupHtml(b.dir);
         if (b.extraLinks && b.extraLinks.length) {
           content += `<div class="modal-links" style="margin-top:16px">${b.extraLinks
@@ -602,6 +642,17 @@
     lb.addEventListener("click", (e) => {
       if (e.target === lb) lb.close();
     });
+  }
+
+  /* 8b. Pause other videos when one starts playing */
+  function initVideoControls() {
+    document.addEventListener("play", (e) => {
+      if (e.target && e.target.tagName === "VIDEO") {
+        document.querySelectorAll("video").forEach((v) => {
+          if (v !== e.target && !v.paused) v.pause();
+        });
+      }
+    }, true);
   }
 
   /* 9. Hash Routing (Home <-> Designs Tab) & Active Nav */
@@ -676,5 +727,6 @@
   safeRun("initResizableFrame", initResizableFrame);
   safeRun("initPortraitCanvas", initPortraitCanvas);
   safeRun("initLightbox", initLightbox);
+  safeRun("initVideoControls", initVideoControls);
   safeRun("initRouting", initRouting);
 })();
