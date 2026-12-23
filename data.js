@@ -250,13 +250,12 @@ window.PORTFOLIO_DATA = {
       count: 8,
       showMockup: false
     },
-    {
+   {
       id: "logos",
       title: "Logo designs",
-      subtitle: "Marks & visual identities",
-      dir: "designs",
-      stem: "logo",
-      count: 8,
+      subtitle: "Marks & visual identities (16:9)",
+      kind: "single",
+      image: "images/designs/logos.jpg",
       showMockup: false
     },
     {
