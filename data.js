@@ -1,293 +1,679 @@
 /**
  * ============================================================
- * UDAY PORTFOLIO DATA (Single Source of Truth)
- * Update your projects, bio, services, and contact links here.
- * No need to edit index.html or app.js for content changes!
+ * UDAY PORTFOLIO INTERACTIVE ENGINE (Debugged v2)
  * ============================================================
  */
+(function () {
+  const DATA = window.PORTFOLIO_DATA;
+  const $ = (id) => document.getElementById(id);
 
-window.PORTFOLIO_DATA = {
-  // 1. Contact details (leave any field empty "" to keep it hidden)
-  contact: {
-    Email: "udaydongre460@gmail.com",
-    WhatsApp: "918103563474",
-    LinkedIn: "",
-    GitHub: ""
-  },
+  if (!DATA) {
+    console.error("PORTFOLIO_DATA is missing. Check data.js for syntax errors.");
+    return;
+  }
 
-  // 2. Hero status pill text
-  statusText: "Available for UI, brand & motion projects",
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // 3. Filter categories shown above Selected Work
-  filterLabels: {
-    All: "All",
-    UI: "Website UI",
-    Brand: "Branding",
-    Social: "Social media",
-    Video: "Video"
-  },
+  /* 1. Cursor-Following Crimson Sphere */
+  function initCursorSphere() {
+    const hero = $("top");
+    const sphere = $("hero-sphere");
+    const specular = $("hero-sphere-specular");
+    const glow = $("hero-glow");
+    if (!hero || !sphere || !glow || reducedMotion) return;
 
-  // 4. Selected Work Projects
-  // Cover image path:  images/<id>.jpg
-  // Grid tiles path:   images/<id>/post-1.jpg ... images/<id>/post-8.jpg
-  // Phone mockup path: images/<id>/mockup.jpg
-  projects: [
-    {
-      id: "wci",
-      name: "WikiConference India 2026",
-      type: ["Brand"],
-      color: "#1d5fa8",
-      client: "WikiConference India 2026, Wikimedia community",
-      role: "Conference branding & visual identity",
-      tools: ["Figma", "Illustrator", "CorelDRAW", "Canva"],
-      text: "Visual identity for the national Wikimedia conference held in Kochi (4-6 September 2026). Built around a four-colour palette of blue, green, red and orange plus mascot Ammu Chechi to reflect community continuity, India's cultural diversity and Kochi.",
-      result: "Unified the conference vision across digital, print and venue touchpoints.",
-      tileCount: 8,
-      boardTitle: "Brand & Visual Identity",
-      boardSubtitle: "Static post & identity assets 1080x1080",
-      links: {
-        "Read the Diff post": "https://diff.wikimedia.org/2026/09/03/meet-the-visual-identity-of-wikiconference-india-2026/"
-      }
-    },
-    {
-      id: "pingaksh",
-      name: "Pingaksh Renewables",
-      type: ["UI", "Social"],
-      color: "#2f6b45",
-      client: "Pingaksh Renewables Limited",
-      role: "Website UI & social media design",
-      tools: ["Figma", "Canva", "Premiere Pro"],
-      text: "Website interface design and trend-led, shareable social media content tailored for clean energy storytelling.",
-      result: "Cohesive website UI paired with shareable social creatives.",
-      tileCount: 8,
-      boardTitle: "Website Screens & Social Posts",
-      boardSubtitle: "Website UI & 1080x1080 creatives",
-      links: {
-        Instagram: "https://www.instagram.com/pingakshrenewables/",
-        YouTube: "https://www.youtube.com/@PingakshRenewables"
-      }
-    },
-    {
-      id: "aerius",
-      name: "Aerius Pilot Academy",
-      type: ["Brand"],
-      color: "#14365c",
-      client: "Aerius Pilot Academy",
-      role: "Brand identity & social design",
-      tools: ["Figma", "Canva", "Illustrator", "Premiere Pro"],
-      text: "A professional brand identity and structured Instagram presence for an aviation training academy.",
-      result: "Sharp, aviation-grade visual language across web and social.",
-      tileCount: 8,
-      boardTitle: "Instagram Feed",
-      boardSubtitle: "Static post 1080x1080",
-      links: {
-        "Visit website": "https://www.aeriuspilotacademy.com/"
-      }
-    },
-    {
-      id: "raw",
-      name: "Raw & Recorded by Laaiba",
-      type: ["Social", "Video"],
-      color: "#7a2e52",
-      client: "Raw & Recorded by Laaiba, with Glossour",
-      role: "Social media, podcast editing & reels",
-      tools: ["Canva", "Premiere Pro"],
-      text: "Social media handling, trending short-form hooks, full podcast episode editing and high-retention reels.",
-      result: "Consistent multi-platform publishing across Instagram and YouTube.",
-      tileCount: 8,
-      boardTitle: "Reels & Social Creatives",
-      boardSubtitle: "Static post 1080x1080",
-      links: {
-        Instagram: "https://www.instagram.com/raw.and.recorded",
-        YouTube: "https://www.youtube.com/@RawandRecordedByLaaiba"
-      }
-    },
-    {
-      id: "glossour",
-      name: "Glossour",
-      type: ["UI", "Social", "Video"],
-      color: "#3b2f8f",
-      client: "Glossour, digital marketing company",
-      role: "Social media, ads, reels & website UI",
-      tools: ["Figma", "Canva", "Illustrator", "Premiere Pro"],
-      text: "Trend-led ad creatives, short-form reels and website interface design for a digital marketing agency.",
-      result: "Aligned agency branding across web screens and paid campaigns.",
-      tileCount: 8,
-      boardTitle: "Screens & Campaign Visuals",
-      boardSubtitle: "Website UI & 1080x1080 ads",
-      links: {
-        "Visit website": "https://www.glossour.com/"
-      }
-    },
-    {
-      id: "bcc",
-      name: "Bhopal Creator Summit",
-      type: ["Social"],
-      color: "#a2461c",
-      client: "Bhopal Creators Community",
-      role: "Volunteer designer, 2025 & 2026",
-      tools: ["Figma", "Illustrator"],
-      text: "Event announcements, speaker cards and social media post designs created as a volunteer across the 2025 and 2026 editions.",
-      result: "High-energy visual identity for the regional creator community.",
-      tileCount: 8,
-      boardTitle: "Instagram Feed",
-      boardSubtitle: "Static post 1080x1080",
-      links: {
-        Instagram: "https://www.instagram.com/bhopalcreatorscommunity/"
-      }
-    },
-    {
-      id: "effortless",
-      name: "Effortless Events",
-      type: ["UI"],
-      color: "#8a5a12",
-      client: "Effortless Events Pvt Ltd, with Glossour",
-      role: "Website UI design",
-      tools: ["Figma"],
-      text: "A clean, user-friendly website interface crafted in Figma to showcase event planning services and drive inquiries.",
-      result: "Streamlined browsing and inquiry flow for prospective clients.",
-      tileCount: 8,
-      boardTitle: "Screens",
-      boardSubtitle: "Website UI",
-      links: {
-        "Visit website": "https://effortlessevents.in/"
-      }
-    },
-    {
-      id: "wikiclub",
-      name: "Wiki Club SATI",
-      type: ["Social"],
-      color: "#3d4654",
-      client: "Wiki Club SATI, Wikipedia-associated community",
-      role: "Social media handling & trending content",
-      tools: ["Figma", "Canva"],
-      text: "Planning and designing event promos, recaps and trending social content for the campus Wikimedia chapter.",
-      result: "Strengthened campus visibility and member engagement.",
-      tileCount: 8,
-      boardTitle: "Instagram Feed",
-      boardSubtitle: "Static post 1080x1080",
-      links: {
-        Instagram: "https://www.instagram.com/wikiclubsati/"
-      }
-    },
-    {
-      id: "hospital",
-      name: "Shri Shankar Hospital",
-      type: ["Social"],
-      color: "#0f6c74",
-      client: "Shri Shankar Hospital",
-      role: "Social media & advertising creatives",
-      tools: ["Figma", "Canva"],
-      text: "Clear, trustworthy healthcare awareness posts and digital advertising creatives designed for local outreach.",
-      result: "Accessible visual communication built for patient clarity.",
-      tileCount: 8,
-      boardTitle: "Instagram Feed",
-      boardSubtitle: "Static post 1080x1080",
-      links: {}
+    const state = {
+      targetX: 0, targetY: 0,
+      curX: 0, curY: 0,
+      glowX: 0, glowY: 0,
+      specX: 0, specY: 0,
+      active: false, t: 0
+    };
+
+    function updateTarget(clientX, clientY) {
+      const rect = hero.getBoundingClientRect();
+      const nx = ((clientX - rect.left) / Math.max(rect.width, 1) - 0.5) * 2;
+      const ny = ((clientY - rect.top) / Math.max(rect.height, 1) - 0.5) * 2;
+      const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+      const maxX = Math.min(rect.width * 0.26, 280);
+      const maxY = Math.min(rect.height * 0.24, 180);
+
+      state.targetX = clamp(nx, -1.2, 1.2) * maxX;
+      state.targetY = clamp(ny, -1.1, 1.2) * maxY;
+      state.active = true;
     }
-  ],
 
-  // 5. Services
-  services: [
-    {
-      num: "01",
-      title: "Website UI",
-      description: "Clear, conversion-focused and user-friendly web interfaces designed systematically in Figma.",
-      tags: ["Figma", "Landing Pages", "Design Systems"]
-    },
-    {
-      num: "02",
-      title: "Brand & Graphics",
-      description: "Distinctive brand identities, conference branding, high-impact social posts and ad creatives.",
-      tags: ["Identity", "Event Branding", "Social & Ads"]
-    },
-    {
-      num: "03",
-      title: "Video & Reels",
-      description: "Tightly paced podcast episodes, trend-led short-form reels and promotional video edits.",
-      tags: ["Podcast Editing", "Reels", "Motion"]
+    window.addEventListener("pointermove", (e) => updateTarget(e.clientX, e.clientY), { passive: true });
+    document.addEventListener("pointerleave", () => { state.active = false; });
+
+    function tick() {
+      state.t += 0.015;
+      const idleX = Math.sin(state.t * 0.9) * 24;
+      const idleY = Math.cos(state.t * 0.7) * 16;
+      const destX = state.active ? state.targetX : idleX;
+      const destY = state.active ? state.targetY : idleY;
+
+      state.curX += (destX - state.curX) * 0.08;
+      state.curY += (destY - state.curY) * 0.08;
+      state.glowX += (destX * 1.18 - state.glowX) * 0.045;
+      state.glowY += (destY * 1.18 - state.glowY) * 0.045;
+      state.specX += (destX * 0.35 - state.specX) * 0.14;
+      state.specY += (destY * 0.35 - state.specY) * 0.14;
+
+      const scale = 1 + Math.sin(state.t * 0.8) * 0.018;
+      sphere.style.transform = `translate3d(${state.curX.toFixed(2)}px, ${state.curY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+      glow.style.transform = `translate3d(${state.glowX.toFixed(2)}px, ${state.glowY.toFixed(2)}px, 0)`;
+      if (specular) {
+        specular.style.transform = `translate3d(${state.specX.toFixed(2)}px, ${state.specY.toFixed(2)}px, 0)`;
+      }
+      requestAnimationFrame(tick);
     }
-  ],
 
-  // 6. Process Steps
-  process: [
-    { step: "01", title: "Brief", text: "Align on your goal, target audience, references and deadline." },
-    { step: "02", title: "Concept", text: "Explore visual direction, structure and early rough drafts." },
-    { step: "03", title: "Design", text: "Craft the complete set of screens, graphics or edited reels." },
-    { step: "04", title: "Revisions", text: "Refine details quickly based on clear, focused feedback." },
-    { step: "05", title: "Delivery", text: "Hand off organized source files and exports ready to publish." }
-  ],
+    requestAnimationFrame(tick);
+  }
 
-  // 7. About Section Content
-  about: {
-    paragraphs: [
-      "I'm pursuing an engineering degree (Electronics and Communication, final year) at Samrat Ashok Technological Institute, driven by curiosity, creativity and community building.",
-      "I'm the founder of Creators Den, a learner-centred initiative that empowers students to explore design, tech and digital communication. I've worked on impactful campaigns, contributed to Wikimedia, and actively volunteer in communities like Wikipedia and Bhopal Creators Community.",
-      'As a freelance UI and graphic designer, I've collaborated with startups like Admemer, and I love crafting visuals that tell stories. I also work at <a href="https://www.glossour.com/" target="_blank" rel="noopener">Glossour</a>.'
-    ],
-    education: {
-      period: "Final Year (B.Tech)",
-      degree: "Electronics & Communication Engineering",
-      institution: "Samrat Ashok Technological Institute, Vidisha"
-    },
-    highlights: [
-      { role: "Founder", org: "Creators Den (Design, UI/UX & Tech Community)" },
-      { role: "Designer & Marketer", org: "Glossour" },
-      { role: "Volunteer & Contributor", org: "Wikimedia & Bhopal Creators Community" }
-    ],
-    tools: ["Figma", "Illustrator", "CorelDRAW", "Canva", "Premiere Pro"]
-  },
+  /* 2. Resizable Hero Headline Frame */
+  function initResizableFrame() {
+    const handle = $("resize-handle");
+    const title = $("title");
+    const badge = $("frame-badge");
+    if (!handle || !title || !badge) return;
 
-  // 8. Designs Archive Sections
-  designBoards: [
-    {
-      id: "social",
-      title: "Social media designs",
-      subtitle: "Static posts 1080x1080",
-      dir: "aerius",
-      stem: "post",
-      count: 8,
-      showMockup: false
-    },
-    {
-      id: "logos",
-      title: "Logo designs",
-      subtitle: "Marks & visual identities",
-      dir: "designs",
-      stem: "logo",
-      count: 8,
-      showMockup: false
-    },
-    {
-      id: "motion",
-      title: "Video, podcast, short-form & motion graphics",
-      subtitle: "Reels, edits & episodes",
-      dir: "designs",
-      stem: "video",
-      count: 4,
-      showMockup: false,
-      extraLinks: [
-        { label: "Raw & Recorded on YouTube", url: "https://www.youtube.com/@RawandRecordedByLaaiba" },
-        { label: "Pingaksh on YouTube", url: "https://www.youtube.com/@PingakshRenewables" }
-      ]
-    },
-    {
-      id: "feed",
-      title: "Social media grid",
-      subtitle: "Instagram feed 1080x1080 + Phone mockup",
-      dir: "aerius",
-      stem: "post",
-      count: 8,
-      showMockup: true
-    },
-    {
-      id: "print",
-      title: "Print designs",
-      subtitle: "Posters, brochures & event collateral",
-      dir: "designs",
-      stem: "print",
-      count: 4,
-      showMockup: false
+    const syncBadge = () => {
+      const px = Math.round(parseFloat(getComputedStyle(title).fontSize));
+      badge.textContent = `${px}px`;
+      handle.setAttribute("aria-valuenow", String(px));
+    };
+
+    syncBadge();
+    window.addEventListener("resize", syncBadge);
+
+    handle.addEventListener("pointerdown", (e) => {
+      handle.setPointerCapture(e.pointerId);
+      const startX = e.clientX;
+      const startY = e.clientY;
+      const startSize = parseFloat(getComputedStyle(title).fontSize);
+
+      const onMove = (m) => {
+        const delta = (m.clientX - startX) * 0.16 + (m.clientY - startY) * 0.1;
+        const nextSize = Math.min(92, Math.max(32, startSize + delta));
+        title.style.fontSize = `${nextSize.toFixed(1)}px`;
+        syncBadge();
+      };
+
+      const onEnd = () => {
+        handle.removeEventListener("pointermove", onMove);
+        handle.removeEventListener("pointerup", onEnd);
+        handle.removeEventListener("pointercancel", onEnd);
+      };
+
+      handle.addEventListener("pointermove", onMove);
+      handle.addEventListener("pointerup", onEnd);
+      handle.addEventListener("pointercancel", onEnd);
+    });
+
+    handle.addEventListener("dblclick", () => {
+      title.style.fontSize = "";
+      syncBadge();
+    });
+
+    handle.addEventListener("keydown", (e) => {
+      const cur = parseFloat(getComputedStyle(title).fontSize);
+      if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+        e.preventDefault();
+        title.style.fontSize = `${Math.min(92, cur + 4)}px`;
+        syncBadge();
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+        e.preventDefault();
+        title.style.fontSize = `${Math.max(32, cur - 4)}px`;
+        syncBadge();
+      }
+    });
+  }
+
+  /* 3. Interactive Pixel-Art Portrait Canvas */
+  function initPortraitCanvas() {
+    const cv = $("face");
+    if (!cv) return;
+    const cx = cv.getContext("2d");
+    const S = 600;
+    const CELL = 12;
+    const N = S / CELL;
+    const heat = new Float32Array(N * N);
+    const noise = Float32Array.from({ length: N * N }, Math.random);
+
+    const makeLayer = () => {
+      const c = document.createElement("canvas");
+      c.width = c.height = S;
+      return c;
+    };
+
+    const real = makeLayer();
+    const pix = makeLayer();
+
+    const loadImg = (src) =>
+      new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+
+    const coverDraw = (canvas, img) => {
+      const m = Math.min(img.width, img.height);
+      canvas.getContext("2d").drawImage(
+        img,
+        (img.width - m) / 2,
+        (img.height - m) / 2,
+        m, m, 0, 0, S, S
+      );
+    };
+
+    function buildAutoPixel(sourceCanvas) {
+      const t = document.createElement("canvas");
+      t.width = t.height = 72;
+      const tx = t.getContext("2d");
+      tx.drawImage(sourceCanvas, 0, 0, 72, 72);
+      try {
+        const d = tx.getImageData(0, 0, 72, 72);
+        for (let i = 0; i < d.data.length; i += 4) {
+          d.data[i] = Math.round(d.data[i] / 32) * 32;
+          d.data[i + 1] = Math.round(d.data[i + 1] / 36) * 36;
+          d.data[i + 2] = Math.round(d.data[i + 2] / 36) * 36;
+        }
+        tx.putImageData(d, 0, 0);
+      } catch (_) {}
+      const px = pix.getContext("2d");
+      px.imageSmoothingEnabled = false;
+      px.drawImage(t, 0, 0, S, S);
     }
-  ]
-};
+
+    function buildFallbackPlaceholder() {
+      const rx = real.getContext("2d");
+      const grad = rx.createRadialGradient(S * 0.5, S * 0.35, 30, S * 0.5, S * 0.5, S * 0.62);
+      grad.addColorStop(0, "#c81d4e");
+      grad.addColorStop(0.5, "#600022");
+      grad.addColorStop(1, "#0b0a0b");
+      rx.fillStyle = grad;
+      rx.fillRect(0, 0, S, S);
+
+      rx.fillStyle = "rgba(0, 0, 0, 0.28)";
+      for (let y = 10; y < S; y += 16) {
+        for (let x = 10; x < S; x += 16) {
+          rx.beginPath();
+          rx.arc(x, y, 2.2, 0, Math.PI * 2);
+          rx.fill();
+        }
+      }
+
+      rx.fillStyle = "#f5f2f3";
+      rx.font = '400 170px "Redaction 35", Georgia, serif';
+      rx.textAlign = "center";
+      rx.textBaseline = "middle";
+      rx.fillText("UD", S / 2, S / 2 - 14);
+
+      rx.fillStyle = "rgba(245, 242, 243, 0.72)";
+      rx.font = '500 22px "Inter", sans-serif';
+      rx.fillText("Drop your photo at images/me.jpg", S / 2, S / 2 + 125);
+
+      buildAutoPixel(real);
+    }
+
+    let running = false;
+    function paint() {
+      cx.drawImage(pix, 0, 0);
+      let live = false;
+      for (let i = 0; i < heat.length; i++) {
+        if (heat[i] <= 0) continue;
+        if (heat[i] > noise[i] * 0.8) {
+          const x = (i % N) * CELL;
+          const y = ((i / N) | 0) * CELL;
+          cx.drawImage(real, x, y, CELL, CELL, x, y, CELL, CELL);
+        }
+        heat[i] -= 0.016;
+        live = true;
+      }
+      running = live;
+      if (live) requestAnimationFrame(paint);
+    }
+
+    function disturb(e) {
+      const r = cv.getBoundingClientRect();
+      const px = ((e.clientX - r.left) / r.width) * N;
+      const py = ((e.clientY - r.top) / r.height) * N;
+      const R = 11;
+      for (let y = 0; y < N; y++) {
+        for (let x = 0; x < N; x++) {
+          const d = Math.hypot(x + 0.5 - px, y + 0.5 - py) / R;
+          if (d < 1) {
+            heat[y * N + x] = Math.max(heat[y * N + x], Math.min(1.25, (1 - d) * 2.2));
+          }
+        }
+      }
+      if (!running) {
+        running = true;
+        requestAnimationFrame(paint);
+      }
+    }
+
+    cv.addEventListener("pointermove", disturb);
+    cv.addEventListener("pointerdown", disturb);
+
+    Promise.all([loadImg("images/me.jpg"), loadImg("images/me-pixel.jpg")]).then(([a, b]) => {
+      if (!a) {
+        buildFallbackPlaceholder();
+        paint();
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => {
+            buildFallbackPlaceholder();
+            paint();
+          });
+        }
+        return;
+      }
+      coverDraw(real, a);
+      if (b) coverDraw(pix, b);
+      else buildAutoPixel(real);
+      paint();
+    });
+  }
+
+  /* 4. Card Spotlight Hover */
+  function attachSpotlights(container) {
+    if (!container || reducedMotion) return;
+    container.addEventListener("pointermove", (e) => {
+      const card = e.target.closest(".work-card, .bento-card");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+  }
+
+  /* 5. Shared UI Builders */
+  function rollButtonHtml(label, href, variant = "ghost", external = false) {
+    const attrs = external ? ' target="_blank" rel="noopener noreferrer"' : "";
+    return `
+      <a class="roll-btn roll-btn--${variant}" href="${href}"${attrs}>
+        <span class="roll-btn-track">
+          <span class="roll-btn-text roll-btn-text--primary">${label}</span>
+          <span class="roll-btn-text roll-btn-text--clone" aria-hidden="true">${label}</span>
+        </span>
+      </a>
+    `;
+  }
+
+  function coverHtml(p) {
+    const tags = p.type.map((t) => DATA.filterLabels[t] || t).join(" &middot; ");
+    return `
+      <div class="cover" style="--c:${p.color}">
+        <span class="cover-title">${p.name}</span>
+        <span class="cover-sub">${tags}</span>
+        <img src="images/${p.id}.jpg" alt="${p.name} cover" loading="lazy" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()">
+      </div>
+    `;
+  }
+
+  function tilesHtml(dir, stem, count) {
+    const items = Array.from({ length: count }, (_, i) => {
+      const idx = i + 1;
+      const path = `images/${dir}/${stem}-${idx}.jpg`;
+      return `
+        <div class="tile">
+          <span>${stem} ${idx}</span>
+          <code>${path}</code>
+          <img src="${path}" alt="${dir} ${stem} ${idx}" loading="lazy" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()">
+        </div>
+      `;
+    }).join("");
+    return `<div class="tiles">${items}</div>`;
+  }
+
+  function wideMockupHtml(dir) {
+    const path = `images/${dir}/mockup.jpg`;
+    return `
+      <div class="wide-mockup">
+        <span>Phone Mockup Showcase</span>
+        <code>${path}</code>
+        <img src="${path}" alt="${dir} phone mockup" loading="lazy" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()">
+      </div>
+    `;
+  }
+
+  function boardHtml(title, subtitle, bodyHtml, id = "") {
+    return `
+      <div class="board"${id ? ` id="${id}"` : ""}>
+        <div class="board-head">
+          <h3>${title}</h3>
+          <small>${subtitle}</small>
+        </div>
+        ${bodyHtml}
+      </div>
+    `;
+  }
+
+  /* 6. Selected Work Grid, Filters & Modal */
+  function initSelectedWork() {
+    const filterEl = $("filters");
+    const gridEl = $("grid");
+    const modal = $("project-modal");
+
+    function renderGrid(activeFilter) {
+      const items = DATA.projects.filter(
+        (p) => activeFilter === "All" || p.type.includes(activeFilter)
+      );
+
+      gridEl.innerHTML = items.map((p) => {
+        const categoryText = p.type.map((t) => DATA.filterLabels[t] || t).join(" &middot; ");
+        const toolTags = (p.tools || []).slice(0, 3).map((t) => `<span class="tag">${t}</span>`).join("");
+        return `
+          <button type="button" class="work-card" data-id="${p.id}">
+            ${coverHtml(p)}
+            <div class="work-body">
+              <div class="work-meta-row">
+                <span class="work-eyebrow">${categoryText}</span>
+                <span class="work-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+              <h3>${p.name}</h3>
+              <span class="work-role">${p.role}</span>
+              ${toolTags ? `<div class="tag-row">${toolTags}</div>` : ""}
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      Array.from(filterEl.children).forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.filter === activeFilter));
+      });
+    }
+
+    filterEl.innerHTML = Object.entries(DATA.filterLabels).map(([key, label]) => {
+      const count = key === "All"
+        ? DATA.projects.length
+        : DATA.projects.filter((p) => p.type.includes(key)).length;
+      return `<button type="button" class="filter-btn" data-filter="${key}" aria-pressed="${key === "All"}">${label} (${count})</button>`;
+    }).join("");
+
+    filterEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (btn) renderGrid(btn.dataset.filter);
+    });
+
+    gridEl.addEventListener("click", (e) => {
+      const card = e.target.closest(".work-card");
+      if (!card) return;
+      const project = DATA.projects.find((p) => p.id === card.dataset.id);
+      if (project) openProjectModal(project);
+    });
+
+    function openProjectModal(p) {
+      const isUI = p.type.includes("UI");
+      const boardTitle = p.boardTitle || (isUI ? "Screens" : "Instagram Feed");
+      const boardSub = p.boardSubtitle || (isUI ? "Website UI" : "Static post 1080x1080");
+      const linksHtml = Object.entries(p.links || {})
+        .map(([label, url], idx) => rollButtonHtml(label, url, idx === 0 ? "crimson" : "ghost", true))
+        .join("");
+
+      modal.innerHTML = `
+        <div class="modal-scroll">
+          <div class="modal-topbar">
+            <span class="eyebrow" style="margin:0">${p.type.map((t) => DATA.filterLabels[t] || t).join(" &middot; ")}</span>
+            <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close project details">&times;</button>
+          </div>
+          ${coverHtml(p)}
+          <h2 id="modal-title" class="font-pixel modal-title">${p.name}</h2>
+          <p class="modal-desc">${p.text}</p>
+
+          <div class="meta-strip">
+            <div><span class="meta-label">Client</span><span class="meta-value">${p.client}</span></div>
+            <div><span class="meta-label">My Role</span><span class="meta-value">${p.role}</span></div>
+            ${p.tools && p.tools.length ? `<div><span class="meta-label">Tools</span><span class="meta-value">${p.tools.join(", ")}</span></div>` : ""}
+            ${p.result ? `<div><span class="meta-label">Outcome</span><span class="meta-value">${p.result}</span></div>` : ""}
+          </div>
+
+          ${boardHtml(boardTitle, boardSub, tilesHtml(p.id, "post", p.tileCount || 8) + wideMockupHtml(p.id))}
+          ${linksHtml ? `<div class="modal-links">${linksHtml}</div>` : ""}
+        </div>
+      `;
+
+      modal.showModal();
+      $("modal-close-btn").addEventListener("click", () => modal.close());
+    }
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.close();
+    });
+
+    attachSpotlights(gridEl);
+    renderGrid("All");
+  }
+
+  /* 7. Render Services, Process, About, Contact & Designs */
+  function renderStaticSections() {
+    if ($("hero-status") && DATA.statusText) {
+      $("hero-status").textContent = DATA.statusText;
+    }
+
+    const servicesEl = $("services-grid");
+    servicesEl.innerHTML = DATA.services.map((s) => `
+      <article class="bento-card reveal">
+        <span class="service-num">${s.num}</span>
+        <h3>${s.title}</h3>
+        <p>${s.description}</p>
+        <div class="tag-row" style="margin-top:16px">
+          ${s.tags.map((t) => `<span class="tag">${t}</span>`).join("")}
+        </div>
+      </article>
+    `).join("");
+    attachSpotlights(servicesEl);
+
+    $("process-list").innerHTML = DATA.process.map((p) => `
+      <li class="process-step reveal">
+        <span class="step-index">${p.step}</span>
+        <h3>${p.title}</h3>
+        <p>${p.text}</p>
+      </li>
+    `).join("");
+
+    const a = DATA.about;
+    const aboutEl = $("about-bento");
+    aboutEl.innerHTML = `
+      <article class="bento-card about-span-7 about-copy reveal">
+        <p class="eyebrow">Story</p>
+        ${a.paragraphs.map((p) => `<p>${p}</p>`).join("")}
+      </article>
+      <article class="bento-card about-span-5 reveal">
+        <p class="eyebrow">Education</p>
+        <div class="edu-item">
+          <span class="edu-period">${a.education.period}</span>
+          <p class="edu-title">${a.education.degree}</p>
+          <p class="edu-sub">${a.education.institution}</p>
+        </div>
+        <p class="eyebrow" style="margin-top:26px">Primary Toolkit</p>
+        <div class="tool-chips">
+          ${a.tools.map((tool) => `<span class="tool-chip">${tool}</span>`).join("")}
+        </div>
+      </article>
+      <article class="bento-card about-span-12 reveal">
+        <p class="eyebrow">Roles &amp; Community</p>
+        <div class="bento-3" style="margin-top:14px">
+          ${a.highlights.map((h) => `
+            <div>
+              <p style="font-weight:600;color:var(--text-primary)">${h.role}</p>
+              <p style="font-size:0.9rem;color:var(--text-secondary)">${h.org}</p>
+            </div>
+          `).join("")}
+        </div>
+      </article>
+    `;
+    attachSpotlights(aboutEl);
+
+    const contactEl = $("contact-links");
+    const entries = Object.entries(DATA.contact).filter(([, v]) => Boolean(v && v.trim()));
+    const linkButtons = entries.map(([k, v], i) => {
+      const href = k === "Email" ? `mailto:${v}` : k === "WhatsApp" ? `https://wa.me/${v}` : v;
+      const label = k === "WhatsApp" ? "Message on WhatsApp" : k === "Email" ? "Email me" : k;
+      return rollButtonHtml(label, href, i === 0 ? "crimson" : "ghost", k !== "Email");
+    }).join("");
+
+    const emailVal = DATA.contact.Email;
+    const copyBtn = emailVal ? `<button type="button" class="copy-btn" id="copy-email-btn">Copy ${emailVal}</button>` : "";
+    contactEl.innerHTML = linkButtons + copyBtn;
+
+    const copyBtnEl = $("copy-email-btn");
+    if (copyBtnEl && emailVal) {
+      copyBtnEl.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(emailVal);
+          copyBtnEl.textContent = "Email copied!";
+          copyBtnEl.classList.add("copied");
+          setTimeout(() => {
+            copyBtnEl.textContent = `Copy ${emailVal}`;
+            copyBtnEl.classList.remove("copied");
+          }, 2200);
+        } catch (_) {
+          window.location.href = `mailto:${emailVal}`;
+        }
+      });
+    }
+
+    $("boards").innerHTML = DATA.designBoards.map((b) => {
+      let content = tilesHtml(b.dir, b.stem, b.count);
+      if (b.showMockup) content += wideMockupHtml(b.dir);
+      if (b.extraLinks && b.extraLinks.length) {
+        content += `<div class="modal-links" style="margin-top:16px">${b.extraLinks
+          .map((l) => rollButtonHtml(l.label, l.url, "ghost", true))
+          .join("")}</div>`;
+      }
+      return boardHtml(b.title, b.subtitle, content, b.id);
+    }).join("");
+
+    const yr = String(new Date().getFullYear());
+    if ($("year")) $("year").textContent = yr;
+    if ($("year-designs")) $("year-designs").textContent = yr;
+  }
+
+  /* 8. Image Lightbox */
+  function initLightbox() {
+    const lb = $("lightbox-modal");
+    const lbImg = $("lightbox-img");
+    const lbCap = $("lightbox-caption");
+    const lbClose = $("lightbox-close");
+
+    document.addEventListener("click", (e) => {
+      const img = e.target.closest(".tile.has-img img, .wide-mockup.has-img img");
+      if (!img) return;
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lbCap.textContent = img.alt;
+      lb.showModal();
+    });
+
+    lbClose.addEventListener("click", () => lb.close());
+    lb.addEventListener("click", (e) => {
+      if (e.target === lb) lb.close();
+    });
+  }
+
+  /* 9. Routing & Safe Progressive Reveal */
+  function initRoutingAndReveal() {
+    const designHashes = ["designs", "social", "logos", "motion", "feed", "print"];
+    const homeView = $("home-view");
+    const designsView = $("designs-view");
+    const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
+    const reveals = Array.from(document.querySelectorAll(".reveal"));
+
+    function setActiveNav(key) {
+      navLinks.forEach((a) => a.classList.toggle("active", a.dataset.nav === key));
+    }
+
+    function revealVisibleNow() {
+      const vh = window.innerHeight || 900;
+      reveals.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh * 1.05 && rect.bottom > 0) {
+          el.classList.add("is-visible");
+        }
+      });
+    }
+
+    function navigateToHash(rawHash) {
+      const hash = rawHash.replace(/^#/, "");
+      const isDesigns = designHashes.includes(hash);
+      homeView.hidden = isDesigns;
+      designsView.hidden = !isDesigns;
+
+      if (isDesigns) {
+        setActiveNav("designs");
+        if (hash === "designs") {
+          window.scrollTo({ top: 0, behavior: "auto" });
+        } else {
+          const target = $(hash);
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+        }
+      } else {
+        setActiveNav(hash && hash !== "top" ? hash : "work");
+        requestAnimationFrame(revealVisibleNow);
+        if (hash && hash !== "top") {
+          const target = $(hash);
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+        } else if (hash === "top") {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+    }
+
+    window.addEventListener("hashchange", () => navigateToHash(location.hash));
+
+    document.querySelectorAll(".nav-links a, #nav-brand, #back-to-home").forEach((anchor) => {
+      anchor.addEventListener("click", () => {
+        const targetHash = anchor.getAttribute("href");
+        if (targetHash === location.hash) {
+          navigateToHash(targetHash);
+        }
+      });
+    });
+
+    if (!reducedMotion && "IntersectionObserver" in window) {
+      document.documentElement.classList.add("js-reveal");
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
+
+      reveals.forEach((el) => observer.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add("is-visible"));
+    }
+
+    navigateToHash(location.hash);
+    requestAnimationFrame(revealVisibleNow);
+
+    if ("IntersectionObserver" in window) {
+      const secObserver = new IntersectionObserver((entries) => {
+        if (!designsView.hidden) return;
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveNav(entry.target.id);
+        });
+      }, { rootMargin: "-40% 0px -50% 0px" });
+
+      ["work", "services", "about", "contact"].forEach((id) => {
+        const el = $(id);
+        if (el) secObserver.observe(el);
+      });
+    }
+  }
+
+  /* Boot */
+  renderStaticSections();
+  initSelectedWork();
+  initCursorSphere();
+  initResizableFrame();
+  initPortraitCanvas();
+  initLightbox();
+  initRoutingAndReveal();
+})();
