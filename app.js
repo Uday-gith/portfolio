@@ -1,6 +1,6 @@
 /**
  * ============================================================
- * UDAY PORTFOLIO INTERACTIVE ENGINE (Final Verified v4 with Video Support)
+ * UDAY PORTFOLIO INTERACTIVE ENGINE (Final Verified v5 - Video + 16:9 Single Banner Support)
  * ============================================================
  */
 (function () {
@@ -376,6 +376,16 @@
     return boardHtml("Reels & Video Edits", "9:16 Vertical Video (.mp4)", `<div class="video-tiles">${items}</div>`);
   }
 
+  function singleImageHtml(path, label) {
+    return `
+      <div class="single-banner">
+        <span>${label} (16:9)</span>
+        <code>${path}</code>
+        <img src="${path}" alt="${label}" loading="lazy" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()">
+      </div>
+    `;
+  }
+
   function wideMockupHtml(dir) {
     const path = `images/${dir}/mockup.jpg`;
     return `
@@ -605,7 +615,12 @@
     const boardsEl = $("boards");
     if (boardsEl) {
       boardsEl.innerHTML = DATA.designBoards.map((b) => {
-        let content = b.kind === "video" ? videoTilesHtml(b.dir, b.stem, b.count) : tilesHtml(b.dir, b.stem, b.count);
+        let content =
+          b.kind === "video"
+            ? videoTilesHtml(b.dir, b.stem, b.count)
+            : b.kind === "single"
+              ? singleImageHtml(b.image, b.title)
+              : tilesHtml(b.dir, b.stem, b.count);
         if (b.showMockup) content += wideMockupHtml(b.dir);
         if (b.extraLinks && b.extraLinks.length) {
           content += `<div class="modal-links" style="margin-top:16px">${b.extraLinks
@@ -630,7 +645,7 @@
     if (!lb || !lbImg || !lbCap || !lbClose) return;
 
     document.addEventListener("click", (e) => {
-      const img = e.target.closest(".tile.has-img img, .wide-mockup.has-img img");
+      const img = e.target.closest(".tile.has-img img, .wide-mockup.has-img img, .single-banner.has-img img");
       if (!img) return;
       lbImg.src = img.src;
       lbImg.alt = img.alt;
