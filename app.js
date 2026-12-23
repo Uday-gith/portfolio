@@ -1,6 +1,6 @@
 /**
  * ============================================================
- * UDAY PORTFOLIO INTERACTIVE ENGINE (Final Verified v5 - Video + 16:9 Single Banner Support)
+ * UDAY PORTFOLIO INTERACTIVE ENGINE (Final Verified v6 - Auto-Hide Empty Media)
  * ============================================================
  */
 (function () {
@@ -302,7 +302,81 @@
     });
   }
 
-  /* 5. Shared UI Builders */
+  /* 5. Shared UI Builders & Empty-Box Auto-Removal */
+  function pruneBoard(board) {
+    if (!board || !board.isConnected) return;
+
+    board.querySelectorAll(".tiles").forEach((grid) => {
+      if (!grid.querySelector(".tile")) grid.remove();
+    });
+
+    board.querySelectorAll(".video-tiles").forEach((grid) => {
+      if (!grid.querySelector(".video-tile")) grid.remove();
+    });
+
+    const hasContent = Boolean(
+      board.querySelector(".tile, .video-tile, .wide-mockup, .single-banner, .modal-links")
+    );
+
+    if (!hasContent) {
+      if (board.id) {
+        const jumpLink = document.querySelector(`.jump-bar a[href="#${board.id}"]`);
+        if (jumpLink) jumpLink.hidden = true;
+      }
+      board.remove();
+    }
+  }
+
+  function bindMediaCleanup(root) {
+    if (!root) return;
+
+    root.querySelectorAll(".tile img, .wide-mockup img, .single-banner img").forEach((img) => {
+      const box = img.parentElement;
+      if (!box) return;
+
+      const onSuccess = () => {
+        box.hidden = false;
+        box.classList.add("has-img");
+      };
+
+      const onFailure = () => {
+        const board = box.closest(".board");
+        box.remove();
+        if (board) pruneBoard(board);
+      };
+
+      img.addEventListener("load", onSuccess, { once: true });
+      img.addEventListener("error", onFailure, { once: true });
+
+      if (img.complete) {
+        if (img.naturalWidth > 0) onSuccess();
+        else onFailure();
+      }
+    });
+
+    root.querySelectorAll(".video-tile video").forEach((video) => {
+      const box = video.parentElement;
+      if (!box) return;
+
+      const onReady = () => {
+        box.hidden = false;
+        box.classList.add("has-video");
+      };
+
+      const onFailure = () => {
+        const board = box.closest(".board");
+        box.remove();
+        if (board) pruneBoard(board);
+      };
+
+      video.addEventListener("loadedmetadata", onReady, { once: true });
+      video.addEventListener("error", onFailure, { once: true });
+
+      if (video.error) onFailure();
+      else if (video.readyState >= 1) onReady();
+    });
+  }
+
   function rollButtonHtml(label, href, variant = "ghost", external = false) {
     const attrs = external ? ' target="_blank" rel="noopener noreferrer"' : "";
     return `
@@ -331,10 +405,8 @@
       const idx = i + 1;
       const path = `images/${dir}/${stem}-${idx}.jpg`;
       return `
-        <div class="tile">
-          <span>${stem} ${idx}</span>
-          <code>${path}</code>
-          <img src="${path}" alt="${dir} ${stem} ${idx}" loading="lazy" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()">
+        <div class="tile" hidden>
+          <img src="${path}" alt="${dir} ${stem} ${idx}">
         </div>
       `;
     }).join("");
@@ -346,14 +418,7 @@
       <div class="video-tile">
         <span>${label}</span>
         <code>${path}</code>
-        <video
-          src="${path}#t=0.1"
-          controls
-          playsinline
-          preload="metadata"
-          onloadedmetadata="this.parentElement.classList.add('has-video')"
-          onerror="this.remove()"
-        ></video>
+        <video src="${path}#t=0.1" controls playsinline preload="metadata"></video>
       </div>
     `;
   }
@@ -378,10 +443,8 @@
 
   function singleImageHtml(path, label) {
     return `
-      <div class="single-banner">
-        <span>${label} (16:9)</span>
-        <code>${path}</code>
-        <img src="${path}" alt="${label}" loading="lazy" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()">
+      <div class="single-banner" hidden>
+        <img src="${path}" alt="${label}">
       </div>
     `;
   }
@@ -389,10 +452,8 @@
   function wideMockupHtml(dir) {
     const path = `images/${dir}/mockup.jpg`;
     return `
-      <div class="wide-mockup">
-        <span>Phone Mockup Showcase</span>
-        <code>${path}</code>
-        <img src="${path}" alt="${dir} phone mockup" loading="lazy" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()">
+      <div class="wide-mockup" hidden>
+        <img src="${path}" alt="${dir} phone mockup">
       </div>
     `;
   }
@@ -496,6 +557,7 @@
         </div>
       `;
 
+      bindMediaCleanup(modal);
       modal.showModal();
       $("modal-close-btn").addEventListener("click", () => modal.close());
     }
@@ -629,6 +691,7 @@
         }
         return boardHtml(b.title, b.subtitle, content, b.id);
       }).join("");
+      bindMediaCleanup(boardsEl);
     }
 
     const yr = String(new Date().getFullYear());
