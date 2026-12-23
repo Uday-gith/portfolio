@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Uday | UI, Graphic & Motion Design</title>
+  <title>Uday | UI, Graphic &amp; Motion Design</title>
   <meta name="description" content="Portfolio of Uday: website UI, brand identity, social media and video design.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/@fontsource/redaction-35@5/400.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/@fontsource/redaction-35@5/400-italic.css" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <!-- Sticky Minimal Navigation -->
@@ -31,23 +31,19 @@
   <div id="home-view">
     <!-- Hero Section with Cursor-Following Crimson Sphere -->
     <section class="hero" id="top">
-      <!-- Ambient Deep Crimson Glow (Parallax Layer 1) -->
       <div class="hero-glow" id="hero-glow" aria-hidden="true"></div>
-
-      <!-- Interactive Cursor-Following Crimson Sphere (Parallax Layer 2) -->
       <div class="hero-sphere" id="hero-sphere" aria-hidden="true">
         <div class="hero-sphere-specular" id="hero-sphere-specular"></div>
         <div class="hero-sphere-grain"></div>
       </div>
 
       <div class="wrap hero-grid">
-        <div class="hero-copy reveal">
+        <div class="hero-copy fade-in">
           <div class="status-pill">
             <span class="status-dot" aria-hidden="true"></span>
-            <span id="hero-status">Available for select projects</span>
+            <span id="hero-status">Available for UI, brand &amp; motion projects</span>
           </div>
 
-          <!-- Interactive Resizable Figma-Style Selection Frame -->
           <div class="selection-frame" id="frame">
             <span class="frame-badge" id="frame-badge" aria-live="polite">58px</span>
             <h1 class="font-pixel" id="title">Uday designs brands, screens and reels.</h1>
@@ -77,8 +73,7 @@
           </div>
         </div>
 
-        <!-- Interactive Pixel-Reveal Portrait Canvas -->
-        <div class="hero-portrait-wrap reveal">
+        <div class="hero-portrait-wrap fade-in">
           <div class="portrait-card" id="portrait-card">
             <canvas id="face" width="600" height="600" role="img" aria-label="Portrait of Uday: pixel art that reveals the photo under your pointer"></canvas>
             <div class="portrait-hint">Hover or drag to reveal</div>
@@ -90,7 +85,7 @@
     <main class="wrap">
       <!-- Selected Work -->
       <section class="section" id="work">
-        <div class="section-head reveal">
+        <div class="section-head">
           <div>
             <p class="eyebrow">Portfolio</p>
             <h2 class="font-pixel">Selected work</h2>
@@ -102,7 +97,7 @@
 
       <!-- Services -->
       <section class="section" id="services">
-        <div class="section-head reveal">
+        <div class="section-head">
           <div>
             <p class="eyebrow">Capabilities</p>
             <h2 class="font-pixel">What I can do for you</h2>
@@ -113,7 +108,7 @@
 
       <!-- Process -->
       <section class="section" id="process">
-        <div class="section-head reveal">
+        <div class="section-head">
           <div>
             <p class="eyebrow">Workflow</p>
             <h2 class="font-pixel">How a project runs</h2>
@@ -124,7 +119,7 @@
 
       <!-- About -->
       <section class="section" id="about">
-        <div class="section-head reveal">
+        <div class="section-head">
           <div>
             <p class="eyebrow">Background</p>
             <h2 class="font-pixel">About me</h2>
@@ -137,7 +132,7 @@
     <!-- Contact Footer -->
     <footer class="contact-section" id="contact">
       <div class="contact-glow" aria-hidden="true"></div>
-      <div class="wrap contact-inner reveal">
+      <div class="wrap contact-inner">
         <p class="eyebrow">Start a conversation</p>
         <h2 class="font-pixel">Have a project in mind?</h2>
         <p class="contact-lead">Tell me what you need and when you need it.</p>
@@ -153,7 +148,7 @@
   <!-- Dedicated Designs Archive View -->
   <section class="designs-view wrap" id="designs-view" hidden>
     <div class="designs-header">
-      <a href="#work" class="back-pill">&larr; Back to Portfolio</a>
+      <a href="#work" class="back-pill" id="back-to-home">&larr; Back to Portfolio</a>
       <p class="eyebrow">Visual Archive</p>
       <h1 class="font-pixel">Designs</h1>
       <p class="designs-intro">A living archive of social posts, logos, motion reels, Instagram grids and print layouts.</p>
@@ -167,7 +162,7 @@
     </div>
     <div id="boards"></div>
     <div class="footer-meta" style="margin-top:48px;padding-bottom:40px;">
-      <span>&copy; 2026 Uday</span>
+      <span>&copy; <span id="year-designs">2026</span> Uday</span>
       <a href="#top" class="text-link">Return to Top &uarr;</a>
     </div>
   </section>
@@ -185,7 +180,7 @@
   </dialog>
 
   <!-- Data first, then App logic -->
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="data.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
