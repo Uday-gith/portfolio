@@ -145,6 +145,7 @@ a { color: var(--accent-crimson-text); text-decoration: none; }
 .about-span-5 { grid-column: span 5; }
 .about-span-12 { grid-column: span 12; }
 .about-copy p + p { margin-top: 14px; }
+.about-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .edu-item { margin-top: 10px; }
 .edu-period { font-size: 0.78rem; font-variant-numeric: tabular-nums; color: var(--text-muted); }
 .edu-title { font-size: 1.05rem; font-weight: 600; color: var(--text-primary); margin-top: 4px; }
@@ -193,6 +194,13 @@ a { color: var(--accent-crimson-text); text-decoration: none; }
 .wide-mockup.has-img { border: 1px solid var(--border-subtle); padding: 0; min-height: 0; }
 .wide-mockup.has-img span, .wide-mockup.has-img code { display: none; }
 .wide-mockup img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+
+/* Single 16:9 Showcase Banner */
+.single-banner { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; border: 1px dashed var(--border-warm-muted); background: var(--bg-surface-elevated); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 18px; color: var(--text-muted); font-size: 0.82rem; }
+.single-banner code { font-size: 0.68rem; color: var(--accent-crimson-text); margin-top: 4px; word-break: break-all; }
+.single-banner.has-img { border: 1px solid var(--border-subtle); padding: 0; }
+.single-banner.has-img span, .single-banner.has-img code { display: none; }
+.single-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; }
 
 /* Fixed-Ratio 9:16 Vertical Video / Reel Grid */
 .video-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
@@ -244,9 +252,3 @@ a { color: var(--accent-crimson-text); text-decoration: none; }
   .roll-btn-text--clone { display: none; }
   .status-dot { animation: none; }
 }
-/* Single 16:9 Showcase Banner */
-.single-banner { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; border: 1px dashed var(--border-warm-muted); background: var(--bg-surface-elevated); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 18px; color: var(--text-muted); font-size: 0.82rem; }
-.single-banner code { font-size: 0.68rem; color: var(--accent-crimson-text); margin-top: 4px; word-break: break-all; }
-.single-banner.has-img { border: 1px solid var(--border-subtle); padding: 0; }
-.single-banner.has-img span, .single-banner.has-img code { display: none; }
-.single-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; }
