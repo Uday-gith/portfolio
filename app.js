@@ -1,6 +1,6 @@
 /**
  * ============================================================
- * UDAY PORTFOLIO INTERACTIVE ENGINE (Final Verified v6 - Auto-Hide Empty Media)
+ * UDAY PORTFOLIO INTERACTIVE ENGINE (Final Verified v7 - Resume Button + Auto-Hide Empty Media)
  * ============================================================
  */
 (function () {
@@ -615,6 +615,7 @@
         <article class="bento-card about-span-7 about-copy">
           <p class="eyebrow">Story</p>
           ${a.paragraphs.map((p) => `<p>${p}</p>`).join("")}
+          ${a.resume ? `<div class="about-actions">${rollButtonHtml("View Resume", encodeURI(a.resume), "crimson", true)}</div>` : ""}
         </article>
         <article class="bento-card about-span-5">
           <p class="eyebrow">Education</p>
