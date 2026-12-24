@@ -236,7 +236,9 @@ window.PORTFOLIO_DATA = {
       { role: "Designer & Marketer", org: "Glossour" },
       { role: "Volunteer & Contributor", org: "Wikimedia & Bhopal Creators Community" }
     ],
-    tools: ["Figma", "Illustrator", "CorelDRAW", "Canva", "Premiere Pro"]
+    tools: ["Figma", "Illustrator", "CorelDRAW", "Canva", "Premiere Pro"],
+    // Upload this PDF file directly into your repository root (next to index.html)
+    resume: "Uday Dongre - Resume.pdf"
   },
 
   // 8. Designs Archive Sections
@@ -250,7 +252,7 @@ window.PORTFOLIO_DATA = {
       count: 8,
       showMockup: false
     },
-   {
+    {
       id: "logos",
       title: "Logo designs",
       subtitle: "Marks & visual identities (16:9)",
